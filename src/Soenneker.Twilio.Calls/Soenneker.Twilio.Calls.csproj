@@ -46,6 +46,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Twilio.Client" Version="11.0.1298" />
+        <PackageReference Include="Soenneker.Twilio.Client" Version="11.0.1299" />
     </ItemGroup>
 </Project>
