@@ -1,5 +1,6 @@
 using Soenneker.Twilio.Calls.Abstract;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using System;
 using Twilio.Rest.Api.V2010.Account;
@@ -49,7 +50,9 @@ public sealed class TwilioCallsUtil : ITwilioCallsUtil
     {
         await _twilioClientUtil.Init(cancellationToken).ConfigureAwait(false);
 
-        var callsByNumber = new Dictionary<string, List<CallResource>>();
+        var callsByNumber = new Dictionary<string, List<CallResource>>(phoneNumbers.TryGetNonEnumeratedCount(out int count) ? count : 0);
+        DateTime? after = startTimeAfter?.UtcDateTime;
+        DateTime? before = startTimeBefore?.UtcDateTime;
 
         foreach (string phoneNumber in phoneNumbers)
         {
@@ -57,8 +60,8 @@ public sealed class TwilioCallsUtil : ITwilioCallsUtil
 
             ResourceSet<CallResource>? calls = await CallResource.ReadAsync(
                 to: new PhoneNumber(phoneNumber),
-                startTimeAfter: startTimeAfter?.UtcDateTime,
-                startTimeBefore: startTimeBefore?.UtcDateTime).ConfigureAwait(false);
+                startTimeAfter: after,
+                startTimeBefore: before).ConfigureAwait(false);
 
             if (calls is null)
             {
